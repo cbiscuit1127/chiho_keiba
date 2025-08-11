@@ -1,7 +1,7 @@
 import sqlite3
 import csv
 
-def db_initialize():
+def init_database():
     with sqlite3.connect('nar.db') as con:
         # 日別・場所別開催情報テーブル
         con.execute('drop table if exists kaisai')
@@ -29,7 +29,7 @@ def db_initialize():
 
         con.commit()
 
-def babaCode_initialize():
+def init_course_code():
     with open('babaCode.csv', 'r', encoding='utf-8') as f:
         list_ = []
         reader = csv.reader(f)
@@ -46,5 +46,5 @@ def babaCode_initialize():
             con.commit()
 
 if __name__ == '__main__':
-    db_initialize()
-    babaCode_initialize()
+    init_database()
+    init_course_code()
