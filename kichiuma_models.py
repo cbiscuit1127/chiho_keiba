@@ -33,3 +33,7 @@ class Horse:
 class Race:
     def __init__(self, horses: List[Horse] = list()):
         self.horses = horses
+
+    def predict_corners(self):
+        # TODO: 先行力と枠番から並びを予測する
+        ...
